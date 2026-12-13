@@ -28,6 +28,16 @@ const TabIcon: React.FC<{symbol: string; focused: boolean}> = ({
   </Text>
 );
 
+const createTabBarIcon =
+  (symbol: string) =>
+  ({focused}: {focused: boolean}) =>
+    <TabIcon symbol={symbol} focused={focused} />;
+
+const HOME_TAB_ICON = createTabBarIcon('🏠');
+const CATALOG_TAB_ICON = createTabBarIcon('🥬');
+const CART_TAB_ICON = createTabBarIcon('🛒');
+const ORDERS_TAB_ICON = createTabBarIcon('📦');
+
 const MainTabsNavigator: React.FC = () => {
   const cartCount = useAppSelector(selectCartItemCount);
 
@@ -53,7 +63,7 @@ const MainTabsNavigator: React.FC = () => {
         component={HomeScreen}
         options={{
           title: 'Home',
-          tabBarIcon: ({focused}) => <TabIcon symbol="🏠" focused={focused} />,
+          tabBarIcon: HOME_TAB_ICON,
         }}
       />
       <Tab.Screen
@@ -61,7 +71,7 @@ const MainTabsNavigator: React.FC = () => {
         component={ProductListingScreen}
         options={{
           title: 'Browse',
-          tabBarIcon: ({focused}) => <TabIcon symbol="🥬" focused={focused} />,
+          tabBarIcon: CATALOG_TAB_ICON,
         }}
       />
       <Tab.Screen
@@ -74,7 +84,7 @@ const MainTabsNavigator: React.FC = () => {
             backgroundColor: COLORS.secondary,
             color: COLORS.white,
           },
-          tabBarIcon: ({focused}) => <TabIcon symbol="🛒" focused={focused} />,
+          tabBarIcon: CART_TAB_ICON,
         }}
       />
       <Tab.Screen
@@ -82,7 +92,7 @@ const MainTabsNavigator: React.FC = () => {
         component={OrdersScreen}
         options={{
           title: 'Orders',
-          tabBarIcon: ({focused}) => <TabIcon symbol="📦" focused={focused} />,
+          tabBarIcon: ORDERS_TAB_ICON,
         }}
       />
     </Tab.Navigator>

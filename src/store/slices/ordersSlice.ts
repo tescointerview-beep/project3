@@ -1,4 +1,4 @@
-import {createAsyncThunk, createSlice} from '@reduxjs/toolkit';
+import {Draft, createAsyncThunk, createSlice} from '@reduxjs/toolkit';
 import {AppError, CreateOrderRequest, Order} from '../../domain';
 import {orderRepository} from '../../repository';
 
@@ -82,7 +82,7 @@ const ordersSlice = createSlice({
       })
       .addCase(fetchOrders.fulfilled, (state, action) => {
         state.loading = false;
-        state.orders = action.payload;
+        state.orders = action.payload as Draft<readonly Order[]>;
       })
       .addCase(fetchOrders.rejected, (state, action) => {
         state.loading = false;
@@ -94,8 +94,9 @@ const ordersSlice = createSlice({
       })
       .addCase(placeOrder.fulfilled, (state, action) => {
         state.submitting = false;
-        state.lastPlacedOrder = action.payload;
-        state.orders = [action.payload, ...state.orders];
+        const order = action.payload as Draft<Order>;
+        state.lastPlacedOrder = order;
+        state.orders = [order, ...state.orders];
       })
       .addCase(placeOrder.rejected, (state, action) => {
         state.submitting = false;
@@ -107,8 +108,9 @@ const ordersSlice = createSlice({
       })
       .addCase(cancelOrder.fulfilled, (state, action) => {
         state.cancellingOrderId = null;
+        const updatedOrder = action.payload as Draft<Order>;
         state.orders = state.orders.map(order =>
-          order.id === action.payload.id ? action.payload : order,
+          order.id === updatedOrder.id ? updatedOrder : order,
         );
       })
       .addCase(cancelOrder.rejected, (state, action) => {

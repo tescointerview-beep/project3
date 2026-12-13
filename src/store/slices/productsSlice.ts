@@ -1,4 +1,4 @@
-import {PayloadAction, createAsyncThunk, createSlice} from '@reduxjs/toolkit';
+import {Draft, PayloadAction, createAsyncThunk, createSlice} from '@reduxjs/toolkit';
 import {
   AppError,
   PaginatedProductsResponse,
@@ -156,8 +156,8 @@ const productsSlice = createSlice({
       })
       .addCase(fetchInitialCatalog.fulfilled, (state, action) => {
         state.loadingInitial = false;
-        state.categories = action.payload.categories;
-        state.featured = action.payload.featured;
+        state.categories = action.payload.categories as Draft<readonly ProductCategory[]>;
+        state.featured = action.payload.featured as Draft<readonly Product[]>;
         state.catalogCount = action.payload.catalogCount;
       })
       .addCase(fetchInitialCatalog.rejected, (state, action) => {
@@ -175,9 +175,10 @@ const productsSlice = createSlice({
       })
       .addCase(fetchProductsPage.fulfilled, (state, action) => {
         const {response, append} = action.payload;
+        const nextItems = response.items as Draft<readonly Product[]>;
         state.loadingList = false;
         state.loadingMore = false;
-        state.items = append ? [...state.items, ...response.items] : response.items;
+        state.items = append ? [...state.items, ...nextItems] : nextItems;
         state.totalMatching = response.total;
         state.page = response.page;
         state.totalPages = response.totalPages;
